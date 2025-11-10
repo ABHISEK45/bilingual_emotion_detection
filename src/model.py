@@ -71,16 +71,20 @@ class EmotionDetectionModel:
         if model_path is None:
             logger.info("No model path provided, loading default model")
             try:
-                # For multilingual emotion detection, XLM-RoBERTa is a good choice
-                self.model_name = "xlm-roberta-base"
-                self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+                # Use a pre-trained emotion detection model
+                # This model has 28 emotion labels including joy, sadness, anger, fear, surprise
+                self.model_name = "j-hartmann/emotion-english-distilroberta-base"
+                # Use slow tokenizer to avoid tiktoken dependency issues
+                self.tokenizer = AutoTokenizer.from_pretrained(self.model_name, use_fast=False)
                 
-                # In a real implementation, you'd fine-tune this model on emotion data
-                # Here we're just loading the base model
+                # Load pre-trained emotion detection model
                 self.model = AutoModelForSequenceClassification.from_pretrained(
-                    self.model_name, 
-                    num_labels=len(EMOTION_CLASSES)
+                    self.model_name
                 )
+                
+                # This model has labels: anger, disgust, fear, joy, neutral, sadness, surprise
+                # We'll map them to our 6 classes
+                self.model_labels = ['anger', 'disgust', 'fear', 'joy', 'neutral', 'sadness', 'surprise']
                 logger.info(f"Successfully loaded default model: {self.model_name}")
             except Exception as e:
                 logger.error(f"Failed to load default model: {str(e)}")
@@ -169,16 +173,39 @@ class EmotionDetectionModel:
             # Convert to numpy for easier handling
             probs = probabilities.cpu().numpy()[0]
             
+            # Map model outputs to our 6 emotion classes
+            # Model outputs: anger, disgust, fear, joy, neutral, sadness, surprise
+            # Our classes: Joy, Sadness, Anger, Fear, Surprise, Neutral
+            if hasattr(self, 'model_labels') and len(probs) == 7:
+                # Create mapping from model labels to our emotion classes
+                emotion_probs = {
+                    'Joy': float(probs[3]),        # joy
+                    'Sadness': float(probs[5]),    # sadness
+                    'Anger': float(probs[0]),      # anger
+                    'Fear': float(probs[2]),       # fear
+                    'Surprise': float(probs[6]),   # surprise
+                    'Neutral': float(probs[4])     # neutral (disgust is not in our classes)
+                }
+            else:
+                # Fallback to direct mapping if labels don't match
+                emotion_probs = {emotion: float(prob) for emotion, prob in zip(EMOTION_CLASSES, probs[:len(EMOTION_CLASSES)])}
+            
+            # Find dominant emotion
+            dominant_emotion = max(emotion_probs.items(), key=lambda x: x[1])[0]
+            
             # Create result dictionary
             result = {
                 'text': text,
-                'emotions': {emotion: float(prob) for emotion, prob in zip(EMOTION_CLASSES, probs)},
-                'dominant_emotion': EMOTION_CLASSES[np.argmax(probs)],
+                'emotions': emotion_probs,
+                'dominant_emotion': dominant_emotion,
                 'model_version': self.metadata.get('version', MODEL_VERSION)
             }
             
             logger.debug(f"Prediction result: dominant emotion = {result['dominant_emotion']}")
             return result
+        except Exception as e:
+            logger.error(f"Prediction failed: {str(e)}")
+            raise RuntimeError(f"Prediction failed: {str(e)}")
     
     def get_memory_usage(self) -> Dict[str, float]:
         """

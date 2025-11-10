@@ -1,6 +1,8 @@
 # Core dependencies
 torch>=2.0.0
 transformers>=4.30.0
+sentencepiece>=0.1.99
+protobuf>=4.0.0
 pandas>=2.0.0
 numpy>=1.24.0
 scikit-learn>=1.2.0
@@ -9,6 +11,9 @@ scikit-learn>=1.2.0
 matplotlib>=3.7.0
 seaborn>=0.12.0
 
+# Web Interface
+streamlit>=1.28.0
+
 # Testing
 pytest>=7.3.0
 pytest-cov>=4.1.0
@@ -16,3 +21,5 @@ pytest-cov>=4.1.0
 # Optional dependencies
 tqdm>=4.65.0  # for progress bars
 ipython>=8.0.0  # for notebook support
+langdetect>=1.0.9  # for language detection
+psutil>=5.9.0  # for memory monitoring
