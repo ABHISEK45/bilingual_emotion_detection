@@ -2,7 +2,9 @@
 
 Multi-label emotion detection (anger, disgust, fear, joy, sadness, surprise) for English and Hindi text, using a fine-tuned multilingual transformer.
 
-The model is [xlm-roberta-base](https://huggingface.co/xlm-roberta-base) fine-tuned on English + Hindi from the BRIGHTER dataset (SemEval-2025 Task 11) and published at [Abhisek2018/emotion-eng-hin](https://huggingface.co/Abhisek2018/emotion-eng-hin). The live demo and usage instructions are coming next.
+**Live demo: https://emotion-eng-hin.streamlit.app**
+
+The model is [xlm-roberta-base](https://huggingface.co/xlm-roberta-base) fine-tuned on English + Hindi from the BRIGHTER dataset (SemEval-2025 Task 11) and published at [Abhisek2018/emotion-eng-hin](https://huggingface.co/Abhisek2018/emotion-eng-hin).
 
 ## Results
 
