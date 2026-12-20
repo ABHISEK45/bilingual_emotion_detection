@@ -11,3 +11,7 @@ def test_clean_keeps_case_punctuation_and_emojis():
 
 def test_clean_keeps_devanagari():
     assert clean_text("मैं बहुत   खुश हूँ!") == "मैं बहुत खुश हूँ!"
+
+
+def test_clean_never_returns_empty():
+    assert clean_text("http://youtu.be/abc") == "http://youtu.be/abc"
