@@ -1,10 +1,25 @@
-venv/
+# Python
 __pycache__/
-*.pyc
-.DS_Store
-models/*.bin
-*.log
-.pytest_cache/
-.ipynb_checkpoints/
-.env.example
+*.py[cod]
+*.egg-info/
+build/
+dist/
 
+# Environments
+venv/
+.venv/
+.env
+
+# Tools
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Model checkpoints and training output (the model lives on the Hugging Face Hub)
+models/
+outputs/
+wandb/
+
+# OS
+.DS_Store
