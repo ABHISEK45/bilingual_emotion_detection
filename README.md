@@ -1,4 +1,4 @@
-# Multilingual Emotion Detection (English + Hindi)
+# Bilingual Emotion Detection (English + Hindi)
 
 A fine-tuned XLM-RoBERTa model that detects six emotions in English and Hindi text, with measured test-set results and a live demo.
 
