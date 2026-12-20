@@ -1,0 +1,66 @@
+{
+  "dataset": {
+    "id": "brighter-dataset/BRIGHTER-emotion-categories",
+    "revision": "419566ac8f46f951b51584be36c13e5363008144",
+    "split": "test (Track A)",
+    "rows": {
+      "eng": 2767,
+      "hin": 1010
+    }
+  },
+  "model_info": {
+    "id": "Abhisek2018/emotion-eng-hin",
+    "revision": "aeeb9bdb96637f957907418d93db9acfc4da2fcc",
+    "threshold": 0.5
+  },
+  "model": {
+    "eng": {
+      "macro_f1": 0.6583,
+      "micro_f1": 0.7075,
+      "per_emotion_f1": {
+        "anger": 0.4878,
+        "fear": 0.7949,
+        "joy": 0.665,
+        "sadness": 0.6634,
+        "surprise": 0.6801
+      }
+    },
+    "hin": {
+      "macro_f1": 0.7704,
+      "micro_f1": 0.7956,
+      "per_emotion_f1": {
+        "anger": 0.6799,
+        "disgust": 0.4837,
+        "fear": 0.8942,
+        "joy": 0.8796,
+        "sadness": 0.7978,
+        "surprise": 0.8874
+      }
+    }
+  },
+  "baseline": {
+    "eng": {
+      "macro_f1": 0.5306,
+      "micro_f1": 0.597,
+      "per_emotion_f1": {
+        "anger": 0.3191,
+        "fear": 0.7298,
+        "joy": 0.4605,
+        "sadness": 0.5599,
+        "surprise": 0.5837
+      }
+    },
+    "hin": {
+      "macro_f1": 0.7003,
+      "micro_f1": 0.6956,
+      "per_emotion_f1": {
+        "anger": 0.6528,
+        "disgust": 0.7468,
+        "fear": 0.6816,
+        "joy": 0.7242,
+        "sadness": 0.6225,
+        "surprise": 0.7737
+      }
+    }
+  }
+}
