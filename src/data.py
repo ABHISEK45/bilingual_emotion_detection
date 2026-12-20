@@ -16,10 +16,12 @@ HANDLE_RE = re.compile(r"@\w+")
 
 
 def clean_text(text):
-    """Remove URLs, @handles and extra spaces. Keeps case, punctuation and emojis."""
-    text = URL_RE.sub(" ", text)
-    text = HANDLE_RE.sub(" ", text)
-    return " ".join(text.split())
+    """Remove URLs, @handles and extra spaces. Keeps case, punctuation and emojis.
+
+    A text that is only a URL or handle is kept as it is, so no row ends up empty.
+    """
+    cleaned = " ".join(HANDLE_RE.sub(" ", URL_RE.sub(" ", text)).split())
+    return cleaned or " ".join(text.split())
 
 
 def load_split(split):
