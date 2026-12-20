@@ -1,3 +1,5 @@
+# CPU build of torch keeps installs small (Streamlit Cloud, laptops); GPU notebooks keep their preinstalled torch
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch>=2.0
 transformers>=5.0,<6
 accelerate>=1.0
